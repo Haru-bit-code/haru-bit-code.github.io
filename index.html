@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1420">
+<title>Ansar Kamal — Applied AI, Machine Learning &amp; Analytics</title>
+<meta name="description" content="Ansar Kamal’s engineering portfolio. Explore document retrieval benchmarks, churn analysis, and backend workflows built with Python and NestJS.">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="assets/field-sculpture.webp"><script defer src="app.js"></script><script defer src="motion.js"></script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<div class="topbar">
+<header class="mast wrap"><a class="identity" href="#main"><img src="assets/mark.svg" alt="" width="30" height="30">Ansar Kamal</a>
+<nav aria-label="Main navigation"><a href="#work">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<a class="cv" href="assets/Ansar-Kamal-CV.pdf" download>Download CV <i data-icon="download"></i></a></header></div>
+<main id="main"><div class="opening">
+<section class="hero wrap" aria-labelledby="headline">
+<div class="hero-copy"><p class="label"><span class="accent-rule"></span>AI/ML development &amp; data analytics</p>
+<h1 id="headline">From physics<br>to <em>applied AI.</em></h1>
+<p class="intro">Hi, I’m Ansar. I’m a physics graduate from Kerala, currently building backend services with NestJS at Onboard360. I built DocChat to look up passages in research papers and a churn dashboard to explore which telecom customers leave.</p>
+<div class="actions"><a class="button primary" href="#work">Explore projects</a><a class="quiet-link" href="#contact">Get in touch</a></div></div>
+<div class="sculpture" aria-hidden="true"><div class="art-plane"><img id="field-image" src="assets/field-sculpture.webp" width="1254" height="1254" alt="" fetchpriority="high"><canvas id="field"></canvas></div></div>
+</section>
+<div class="hero-foot wrap"><span class="location"><i data-icon="pin"></i> Kerala, India <span class="divider">/</span> <time id="localtime">IST</time></span><span class="available"><i></i> Open to AI/ML &amp; analytics roles</span></div>
+</div>
+<section id="work" class="work wrap" aria-labelledby="selected"><div class="section-head"><h2 id="selected">Selected <em>work</em></h2><a class="quiet-link" href="https://github.com/Haru-bit-code" target="_blank" rel="noopener"><i data-icon="github"></i> GitHub profile</a></div>
+<article class="feature project"><div class="bench">
+<div class="bench-top"><span class="label">Retrieval benchmark</span><span>Top 4 passages</span></div>
+<div class="bench-stat"><strong id="hits">41</strong><span>/ 45</span></div><p class="bench-caption" id="bench-caption">questions with supporting evidence retrieved</p>
+<div class="cells" aria-hidden="true"></div>
+<div class="switches" role="group" aria-label="Compare retrieval methods"><button type="button" data-count="26" aria-pressed="false">Vector search</button><button type="button" data-count="41" aria-pressed="true">Hybrid + reranking</button></div><span class="sr-only" id="bench-live" aria-live="polite"></span>
+</div><div class="feature-copy"><p class="label accent">Information retrieval</p><h3>DocChat</h3><p>When I ask a question about a paper, I want to see where the answer came from. I built DocChat to show the source page, then used 45 questions about one physics paper to check its search.</p><p class="outcome">The first version found the right evidence for 26 questions. Combining keyword and vector search, then reranking the passages, brought that to 41.</p><a class="read" data-project="docchat" href="#docchat">How I tested retrieval <span aria-hidden="true">+</span></a></div></article>
+<div class="pair">
+<article class="project minor"><div class="mini-chart"><div class="plot-title"><strong>Churn by contract</strong><span>Telco dataset</span></div>
+<div class="barchart" aria-label="Observed churn rate by contract"><button type="button" data-observation="1,655 of 3,875 month-to-month customers churned." aria-pressed="true"><span>Monthly</span><i style="--bar:85.4%"></i><b>42.7%</b></button><button type="button" data-observation="166 of 1,473 one-year customers churned." aria-pressed="false"><span>One year</span><i style="--bar:22.6%"></i><b>11.3%</b></button><button type="button" data-observation="48 of 1,695 two-year customers churned." aria-pressed="false"><span>Two years</span><i style="--bar:5.6%"></i><b>2.8%</b></button></div><p class="observation" aria-live="polite">1,655 of 3,875 month-to-month customers churned.</p>
+</div><div class="minor-copy"><p class="label accent">Predictive modelling</p><h3>Customer Churn Predictor</h3><p>Month-to-month customers left more often in this dataset. I built a dashboard where you can change a customer’s contract or tenure and see how the model’s estimate changes.</p><a class="read" data-project="churn" href="#churn">Inside the churn model <span aria-hidden="true">+</span></a></div></article>
+<article class="project minor"><div class="agent-art"><div class="plot-title"><strong>Résumé matching</strong><span>Retrieval pipeline</span></div><div class="flow" role="group" aria-label="Explore the retrieval pipeline">
+<button type="button" aria-pressed="true" data-step="A job description supplies the requirements for matching.">Job brief</button><i aria-hidden="true"></i>
+<button type="button" aria-pressed="false" data-step="ChromaDB searches for résumé passages with similar meaning.">Semantic search</button><i aria-hidden="true"></i>
+<button type="button" aria-pressed="false" data-step="Three retrieved passages ground the cover-letter draft.">Top 3 passages</button>
+</div><p class="step-detail" aria-live="polite">A job description supplies the requirements for matching.</p></div><div class="minor-copy"><p class="label accent">AI engineering</p><h3>AI Job Agent</h3><p>Give it a job description and a résumé. It picks out three relevant passages and uses them to draft a cover letter you can review.</p><a class="read" data-project="job-agent" href="#job-agent">How the agent works <span aria-hidden="true">+</span></a></div></article></div></section>
+<section id="about" class="about"><div class="wrap about-grid"><div><p class="label accent">Background</p><h2>How I <em>got here</em></h2><p class="bio">For my MSc thesis, I used Python to simulate what happens when two streams of charged particles pass through one another. The wave sketch below is a nod to that work. Later, a fraud-detection capstone gave me a chance to work with a different kind of pattern.</p>
+<figure class="wave-study"><div><canvas id="waves" aria-label="Illustrative wave study inspired by the plasma thesis"></canvas></div><label for="phase">Wave phase <input id="phase" type="range" min="0" max="360" value="75"><output id="phase-value" for="phase">75°</output></label></figure></div>
+<div class="timeline"><div><p class="label accent">Current internship</p><h3>Onboard360</h3><p>Full-Stack &amp; Backend Developer Intern</p><p>I build backend services with NestJS.</p></div><div><p class="label accent">Education</p><h3>MSc Physics</h3><p>Mahatma Gandhi University</p></div><div><p class="label accent">Certification</p><h3>Data Science &amp; AI</h3><p>Boston Institute of Analytics · Fraud-detection capstone</p></div><div><p class="label accent">Toolkit</p><p>Python, SQL, pandas, scikit-learn, XGBoost, FastAPI, and NestJS</p></div></div></div></section>
+<section class="contact" id="contact"><canvas id="contact-field" aria-hidden="true"></canvas><div class="wrap contact-grid"><div><p class="label"><span class="accent-rule"></span>Contact</p><h2>Get <em>in touch.</em></h2><p>I’m looking for a role in AI/ML engineering or data analytics. If you’re hiring, I’d love to hear what your team is working on.</p></div><div class="contact-links"><a class="email" href="mailto:ansarkamal9@gmail.com">ansarkamal9@gmail.com</a><div><a href="https://www.linkedin.com/in/ansarkamal/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Haru-bit-code" target="_blank" rel="noopener">GitHub</a><a href="assets/Ansar-Kamal-CV.pdf" download>Download CV</a></div></div></div></section>
+</main><footer><div class="wrap"><span>© <span id="year">2026</span> Ansar Kamal</span><a href="#main">Back to top</a></div></footer>
+<dialog id="study" aria-labelledby="study-title"><div class="study-top"><span class="label">Case study</span><button class="close" aria-label="Close project notes">×</button></div><div id="study-body"></div></dialog>
+</body></html>
