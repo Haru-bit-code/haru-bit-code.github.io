@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1420">
+<title>Bearings · A cross-platform project planner by Ansar Kamal</title>
+<meta name="description" content="Explore Bearings, a project planner for Mac, Windows and Android. Tour the dashboard, board and milestone views, download the public beta or request private access.">
+<link rel="canonical" href="https://haru-bit-code.github.io/bearings/">
+<meta property="og:title" content="Bearings · A project planner by Ansar Kamal">
+<meta property="og:description" content="Plan today, track milestones and pick up where you left off on your other devices.">
+<meta property="og:image" content="https://haru-bit-code.github.io/bearings/now.jpg">
+<meta property="og:url" content="https://haru-bit-code.github.io/bearings/">
+<link rel="icon" href="compass.svg">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="case.css">
+<script defer src="tour.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast wrap"><a class="identity" href="../"><img src="../assets/mark.svg" width="30" height="30" alt="">Ansar Kamal</a><a href="../#work" class="back">← All projects</a></header>
+<main id="content">
+<section class="intro wrap">
+<div><div class="label"><img src="compass.svg" width="32" height="32" alt="">Project planner · Public beta</div>
+<h1>Bearings</h1><p class="lead">Pick up where you <em>left off.</em></p></div>
+<div class="summary"><p>I wanted to open a project after a few days away and know what to do next. I built Bearings to put that answer beside each project, whether I’m at my desk or on my phone.</p>
+<div class="ctas"><a class="button primary" href="https://haru-bit-code.github.io/bearings-downloads/">Download public beta ↗</a><a href="#access">Request access ↓</a></div>
+<small>Windows, macOS and Android · Registration by invitation</small></div>
+</section>
+<section class="viewer wrap" aria-labelledby="tour">
+<div class="bar"><h2 id="tour">Inside the app</h2>
+<div class="views" role="group" aria-label="Choose a screenshot" hidden>
+<button aria-pressed="true" data-view="now">Now</button><button aria-pressed="false" data-view="projects">Projects</button><button aria-pressed="false" data-view="board">Board</button></div></div>
+<figure><a class="shot" href="now.jpg" target="_blank" rel="noopener" aria-label="Open full-size Now screenshot in a new tab"><img width="2040" height="1332" src="now.jpg" alt="Today’s tasks beside a focus timer and project progress lines" fetchpriority="high"></a>
+<figcaption><span aria-live="polite">Choose a task from today’s list and start a focus session without leaving the dashboard.</span><a href="now.jpg" target="_blank" rel="noopener">Full size ↗</a></figcaption>
+</figure>
+<noscript><a href="projects.jpg">Projects screenshot</a> · <a href="board.jpg">Board screenshot</a></noscript>
+</section>
+<section class="split wrap"><div><p class="label">Product design</p><h2>From a project <br>to <em>one task.</em></h2></div>
+<div class="steps">
+<article><h3>Follow the line</h3><p>Each project is a route. Milestones mark the stops, a dot shows the current stage, and the next task sits at the end of the row. The percentage reflects finished tasks, so it can change between milestones.</p></article>
+<article><h3>Choose a view for the question</h3><p>Use the table to adjust priorities and estimates, the board to move tasks through stages, or the timeline and calendar to spot overlapping deadlines. Cards group the work by milestone.</p></article>
+<article><h3>Return after a break</h3><p>Activity keeps a searchable history of changes. Filter it by project or source, check project health, and use Review to plan the week. Deleted projects and tasks stay in Trash for 30 days.</p></article>
+</div></section>
+<section class="split wrap"><div><p class="label">Engineering</p><h2>What happens <br>when I <em>move a task?</em></h2></div>
+<div class="steps">
+<article><h3>The board responds locally</h3><p>Dragging a card to Done updates the task and its project progress. The client keeps a local copy and queues the edit, so the change can survive an interruption in connectivity.</p></article>
+<article><h3>Other devices catch up</h3><p>When the connection returns, Bearings syncs the workspace through Supabase. In the public beta, a phone and tablet signed into the same account can exchange updates while the laptop is off.</p></article>
+<article><h3>Assistants use project tools</h3><p>On desktop, the Model Context Protocol (MCP) gives connected assistants tools for reading a project, creating tasks and recording a checkpoint. That checkpoint can tell the next session where to resume.</p></article>
+<dl><div><dt>Interface</dt><dd>React, TypeScript and Motion</dd></div><div><dt>Desktop</dt><dd>Electron, Node.js and SQLite</dd></div><div><dt>Mobile</dt><dd>Android, Java and WebView</dd></div><div><dt>Data</dt><dd>IndexedDB, Supabase and PostgreSQL</dd></div></dl>
+</div></section>
+<section class="wrap access" id="access"><p class="label">Try Bearings</p><h2>Join the <em>beta.</em></h2>
+<div class="choices">
+<div><h3>Public beta</h3><p>Download the app for Windows x64, Apple silicon or Intel Mac, or an Android phone or tablet. New accounts need a one-time invitation. Use sample data while testing.</p><a class="button primary" href="https://haru-bit-code.github.io/bearings-downloads/">Choose your device ↗</a><a class="invite" href="mailto:ansarkamal9@gmail.com?subject=Bearings%20public%20beta%20invitation">Ask for a public invitation</a></div>
+<div><h3>Private beta</h3><p>Want to test experimental features and give feedback? Tell me which devices you use and what you’d like to test. I review each request before granting access.</p><a class="button email-cta" href="mailto:ansarkamal9@gmail.com?subject=Bearings%20private%20beta%20request&body=Hi%20Ansar%2C%0D%0A%0D%0AI%27d%20like%20to%20test%20the%20private%20beta%20of%20Bearings.%0D%0A%0D%0AMy%20name%20is%20%0D%0AMy%20devices%20are%20%0D%0AI%27d%20like%20to%20test%20%0D%0A">Request private beta ↗</a><span>Or email ansarkamal9@gmail.com</span></div>
+</div></section>
+</main><footer><div class="wrap"><a href="../#work">← All projects</a><a href="#content">Back to top ↑</a></div></footer>
+</body></html>
