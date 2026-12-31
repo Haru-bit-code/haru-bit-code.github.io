@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Demo test page</title>
+<link rel="icon" href="data:,">
+<style>body{margin:0;background:#101d2b;color:#f3f6f8;font:16px/1.5 system-ui,sans-serif}main{max-width:860px;margin:auto;padding:12px}main>*{margin-bottom:24px}pre{white-space:pre-wrap;background:#07101a;padding:12px;border-radius:10px;font-size:13px}</style>
+</head>
+<body>
+<main>
+<h1>Demo test page</h1>
+<pre id="checks">Running checks…</pre>
+<div id="docchat"></div>
+<div id="churn"></div>
+<div id="job-agent"></div>
+<div id="plasma"></div>
+</main>
+<script type="module">
+import { mount as docchat } from './docchat.js';
+import { mount as churn, predict, inputRow } from './churn.js';
+import { mount as jobAgent } from './job-agent.js';
+import { mount as plasma, createSim, growthRate, LENGTH } from './plasma.js';
+import { loadJSON } from './lib/common.js';
+import { bm25Index, fuse } from './lib/retrieval.js';
+
+const lines = [];
+const check = (name, ok, detail) => {
+  lines.push(`${ok ? 'PASS' : 'FAIL'}  ${name}: ${detail}`);
+  document.getElementById('checks').textContent = lines.join('\n');
+};
+
+for (const [id, mount] of Object.entries({ docchat, churn, 'job-agent': jobAgent, plasma })) {
+  try { await mount(document.getElementById(id)); check(id, true, 'mounted'); }
+  catch (error) { check(id, false, error.message); }
+}
+
+// churn: JavaScript predictions against the Python model's saved outputs
+const model = await loadJSON('data/churn-model.json');
+const test = await loadJSON('data/churn-test.json');
+for (const [name, cases, row] of [['test rows', test.test_rows, (c) => c.x], ['slider inputs', test.ui_cases, (c) => inputRow(c.ui)]]) {
+  const worst = Math.max(...cases.map((c) => Math.abs(predict(model, row(c)) - c.p)));
+  check(`churn parity, ${cases.length} ${name}`, worst < 1e-6, `largest difference ${worst.toExponential(2)}`);
+}
+
+// docchat: JavaScript BM25 and rank fusion against the Python rankings
+const doc = await loadJSON('data/docchat.json');
+const rank = bm25Index(doc.chunks.map((c) => c.raw));
+const same = (a, b) => a.map((x) => x[0]).join() === b.map((x) => x[0]).join();
+const bm = doc.samples.filter((s) => same(rank(s.question), s.bm25)).length;
+const fused = doc.samples.filter((s) => same(fuse([s.dense, rank(s.question)]).slice(0, 20), s.hybrid)).length;
+check('docchat BM25 top 20', bm === doc.samples.length, `${bm}/${doc.samples.length} identical to Python`);
+check('docchat fusion top 20', fused === doc.samples.length, `${fused}/${doc.samples.length} identical to Python`);
+
+// plasma: measured growth of field energy against cold-beam theory
+const sim = createSim(3);
+const log = [];
+while (sim.time < 40) { sim.step(); log.push([sim.time, Math.log(sim.energy())]); }
+const window_ = log.filter(([t]) => t > 8 && t < 16);
+const mt = window_.reduce((a, p) => a + p[0], 0) / window_.length, me = window_.reduce((a, p) => a + p[1], 0) / window_.length;
+const slope = window_.reduce((a, p) => a + (p[0] - mt) * (p[1] - me), 0) / window_.reduce((a, p) => a + (p[0] - mt) ** 2, 0);
+const gamma = slope / 2;
+check('plasma growth rate at speed 3', Math.abs(gamma - growthRate(3)) / growthRate(3) < 0.1, `measured ${gamma.toFixed(3)}, theory ${growthRate(3).toFixed(3)}`);
+const calm = createSim(5.5);
+let peak = 0;
+while (calm.time < 100) { calm.step(); peak = Math.max(peak, calm.energy()); }
+check('plasma stable at speed 5.5', peak < 0.05, `peak field energy ${peak.toExponential(1)} (unstable runs exceed 1)`);
+check('plasma particles stay in the box', sim.x.every((p) => p >= 0 && p < LENGTH), 'positions in range');
+check('done', true, 'all checks ran');
+</script>
+</body>
+</html>
